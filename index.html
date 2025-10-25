@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet" />
+  </head>
+  <body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full">
+      <header class="mb-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-pink-500 flex items-center justify-center text-white font-bold">Q</div>
+          <div>
+            <h1 class="text-2xl font-semibold text-gray-800">Quiz Game</h1>
+            <div class="text-xs text-gray-500">Web3Bridge Cohort XIV Pre-Qualification Exercise</div>
+          </div>
+        </div>
+       
+      </header>
+
+  <main id="app" class="bg-white shadow-lg rounded-lg p-6">
+        <!-- Progress & controls -->
+        <div class="flex items-center justify-between mb-4 gap-4">
+          <div class="flex-1 pr-4">
+            <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+              <div id="progress-bar" class="h-2 bg-blue-600 w-0 transition-all duration-500"></div>
+            </div>
+            <div id="progress" class="text-sm text-gray-700 mt-2">Loading...</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-1 text-sm text-gray-600">
+              <input id="toggle-timer" type="checkbox" checked class="w-4 h-4" />
+              Timer
+            </label>
+            <div id="timer" class="text-sm font-medium text-red-600 hidden">15</div>
+          </div>
+        </div>
+
+        <!-- Question card -->
+        <section id="question-area" class="mb-4" aria-live="polite">
+          <div id="question-card" class="p-6 border rounded-lg bg-white">
+            <div id="question-meta" class="flex items-center justify-between mb-3">
+              <div id="question-counter" class="text-sm text-gray-500">Loading…</div>
+              <div id="category-badge" class="text-xs text-gray-600"></div>
+            </div>
+            <div id="question-text" class="text-lg font-medium text-gray-800">…</div>
+            <div id="answers" class="mt-4 grid gap-3"></div>
+          </div>
+        </section>
+
+        <!-- Feedback / actions -->
+        <div class="flex items-center justify-between mt-4">
+          <div id="feedback" class="text-sm text-gray-700"></div>
+          <div class="flex items-center gap-2">
+            <button id="next-btn" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-60" disabled>Next</button>
+          </div>
+        </div>
+
+        <!-- End screen -->
+        <div id="end-screen" class="hidden mt-6">
+          <div class="text-center">
+            <h2 id="final-score" class="text-2xl font-semibold text-gray-800"></h2>
+            <p id="final-msg" class="text-gray-600 mt-2"></p>
+            <div class="mt-4">
+              <label class="block text-sm text-gray-700">Enter your name to save score</label>
+              <div class="mt-2 flex gap-2 justify-center">
+                <input id="player-name" class="px-3 py-2 border rounded w-48" placeholder="Your name" />
+                <button id="save-score" class="px-4 py-2 bg-green-600 text-white rounded">Save</button>
+              </div>
+            </div>
+            <div class="mt-6" id="leaderboard-area"></div>
+            <div class="mt-6 flex gap-2 justify-center">
+              <button id="restart" class="px-4 py-2 bg-blue-600 text-white rounded">Play again</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
